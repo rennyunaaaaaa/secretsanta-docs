@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secret Santa bot docs</title>
-<meta name="claude:search" content="Documentation for a Discord Secret Santa bot. It has getting-started guides for players and organizers, an explanation of the event's four stages, permissions, wishlist slots and gift points, and a full reference of every slash command with its options and examples. Laid out like a software docs site with a sidebar and search.">
+<meta name="claude:search" content="Documentation for a Discord Secret Santa bot, organised like a software docs site: tutorials for players and organizers, short how-to guides for common tasks, explanations of stages, roles and gift points, and a reference of every slash command with syntax, options, examples, limits and a glossary. Sidebar navigation and command search.">
 <meta name="description" content="Every command, the wishlist slots and gift points, and how to run a Secret Santa on Discord from sign-ups to delivery.">
 <meta name="theme-color" content="#a3102a">
 <meta property="og:type" content="website">
@@ -23,60 +23,81 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
 <style>
 /* VOICE work: a reference manual people search and skim while running the event
-   IDEA a software docs site: sidebar of sections, reading column, one entry per command with usage and options
-   PICTURE the four-stage flow at the top of the introduction, each stage with the command that opens it
+   IDEA a software docs site split the usual way: tutorials, how-to guides, concepts, reference
+   PICTURE the four-stage flow at the top of the overview, each stage with the command that opens it
    COLOUR white page, ink, cranberry for links and the top bar, pine for player items, gold for organizer-team items
    TYPE Inter for titles and text + JetBrains Mono for commands
-   LAYOUT laptop: sticky sidebar left, 760px reading column; phone: section links scroll in a row under the top bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1d1a1f,#efeaf0);--soft:light-dark(#625a66,#b3a9b6);--line:light-dark(#e8e3ea,#2f2a33);--panel:light-dark(#f8f6f9,#1b181e);--red:light-dark(#b3122e,#ff6b84);--bar:#a3102a;--pine:light-dark(#16613a,#62d295);--pine-bg:light-dark(#e2f3e8,#16301f);--gold:light-dark(#835f00,#f2c14e);--gold-bg:light-dark(#fff2cc,#352a0c);--blue:light-dark(#1f4fbf,#93b2ff);--blue-bg:light-dark(#e7eeff,#19223c);--rose-bg:light-dark(#fde8ec,#3a1820)}
+   LAYOUT laptop: sticky sidebar left, 780px reading column; phone: section links scroll in a row under the top bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1d1a1f,#efeaf0);--soft:light-dark(#625a66,#b3a9b6);--line:light-dark(#e8e3ea,#2f2a33);--panel:light-dark(#f8f6f9,#1b181e);--red:light-dark(#b3122e,#ff6b84);--bar:#a3102a;--pine:light-dark(#16613a,#62d295);--pine-bg:light-dark(#e2f3e8,#16301f);--gold:light-dark(#835f00,#f2c14e);--gold-bg:light-dark(#fff2cc,#352a0c);--blue:light-dark(#1f4fbf,#93b2ff);--blue-bg:light-dark(#e7eeff,#19223c);--rose-bg:light-dark(#fde8ec,#3a1820);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h1,h2{font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
 h1{font-size:clamp(34px,4.5vw,46px);margin:0 0 12px}
-h2{font-size:clamp(26px,3vw,32px);margin:56px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
-h2:first-child{border-top:0;margin-top:0}
-h3{font-size:19px;margin:28px 0 8px;line-height:1.3}
+h2{font-size:clamp(26px,3vw,32px);margin:64px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:30px 0 8px;line-height:1.3}
+h2 .hl,h3 .hl{margin-left:8px;color:var(--soft);text-decoration:none;font-weight:500;opacity:0}
+h2:hover .hl,h3:hover .hl,.hl:focus{opacity:1}
 p{margin:0 0 14px}
+ul{padding-left:22px}
+li{margin:4px 0}
 a{color:var(--red);text-underline-offset:3px}
-code{font-family:"JetBrains Mono","JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:.9em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--panel)}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:#fff;color:#1d1a1f;padding:8px 14px;border-radius:8px}
+.skip:focus{left:12px}
 .top{position:sticky;top:0;z-index:10;background:var(--bar);color:#fff}
 .top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(3vw,16px);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font:700 18px Inter,system-ui,sans-serif;color:#fff;text-decoration:none;flex:none}
-.brand svg{width:28px;height:28px}
+.brand img{width:30px;height:30px;border-radius:50%;border:2px solid #fff}
 .brand span{font:600 14px Inter,system-ui,sans-serif;background:rgba(255,255,255,.18);padding:2px 9px;border-radius:999px}
-.search{flex:1 1 240px;max-width:420px;margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);border-radius:10px;padding:0 12px}
+.search{flex:1 1 240px;max-width:420px;margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);border-radius:10px;padding:0 8px 0 12px}
 .search:focus-within{background:#fff;color:#1d1a1f;border-color:#fff}
 .search input{flex:1;height:40px;border:0;background:transparent;color:inherit;font:16px Inter,system-ui,sans-serif;outline:none}
 .search input::placeholder{color:rgba(255,255,255,.8)}
 .search:focus-within input::placeholder{color:#7a717d}
+.search kbd{background:transparent;border-color:rgba(255,255,255,.4);color:inherit}
+.search:focus-within kbd{display:none}
 .layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding:0 max(3vw,16px)}
 .side{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow-y:auto;padding:28px 4px 40px 0;font-size:15px}
-.side h4{margin:18px 0 6px;font-size:13px;font-weight:800;color:var(--soft)}
+.side h4{margin:20px 0 6px;font-size:13px;font-weight:800;color:var(--soft)}
 .side h4:first-child{margin-top:0}
-.side a{display:block;padding:5px 10px;border-radius:7px;color:var(--ink);text-decoration:none;border-left:3px solid transparent}
+.side a{display:block;padding:4px 10px;border-radius:7px;color:var(--ink);text-decoration:none;border-left:3px solid transparent}
 .side a:hover{background:var(--panel)}
 .side a.on{background:var(--rose-bg);border-left-color:var(--red);font-weight:700}
-.side a.cmdlink{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:13.5px;padding-left:22px}
-main{padding:36px 0 80px;max-width:780px}
+.side a.cmdlink{font-family:var(--mono);font-size:13.5px;padding-left:22px}
+.side .sh{margin:8px 0 2px 22px;font-size:13px;font-weight:700;color:var(--soft)}
+.side details summary{cursor:pointer;padding:4px 10px;border-radius:7px;font-weight:600}
+.side details summary:hover{background:var(--panel)}
+main{padding:36px 0 40px;max-width:780px}
 .lede{font-size:18px;color:var(--soft);max-width:64ch}
-.flow{list-style:none;margin:24px 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.flow li{position:relative;padding:16px 14px 16px 16px;background:var(--panel);border:1px solid var(--line);border-left:0}
+.intro{color:var(--soft);margin-bottom:18px}
+.flow{list-style:none;margin:24px 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+.flow li{position:relative;margin:0;padding:16px 14px 16px 16px;background:var(--panel);border:1px solid var(--line);border-left:0}
 .flow li:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}
 .flow li:last-child{border-radius:0 12px 12px 0}
-.flow li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:600 15px Inter,system-ui,sans-serif;margin-bottom:8px}
+.flow li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;margin-bottom:8px}
 .flow li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;background:var(--panel);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:1}
 .flow b{display:block;font-size:17px}
 .flow small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
-.flow code{font-size:13px}
-.note{border-left:4px solid var(--gold);background:var(--gold-bg);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
-.note.red{border-left-color:var(--red);background:var(--rose-bg)}
-.note p:last-child{margin:0}
+.flow code{font-size:13px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.cards a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink)}
+.cards a:hover{border-color:var(--red);background:var(--panel)}
+.cards b{display:block;color:var(--red)}
+.cards span{font-size:15px;color:var(--soft)}
+.call{border-left:4px solid var(--blue);background:var(--blue-bg);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.call.tip{border-left-color:var(--pine);background:var(--pine-bg)}
+.call.warn{border-left-color:var(--red);background:var(--rose-bg)}
+.call>b:first-child{display:block;font-size:14px}
+.call p:last-child{margin:0}
 ol.steps{padding-left:0;list-style:none;counter-reset:st;margin:12px 0 18px}
-ol.steps li{position:relative;padding:3px 0 18px 46px}
-ol.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:14px}
+ol.steps>li{position:relative;margin:0;padding:3px 0 18px 46px}
+ol.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:14px}
+.res{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.howto{border-top:1px solid var(--line);padding-top:4px}
 .tbl{overflow-x:auto;margin:12px 0 18px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-size:13.5px;color:var(--soft);font-weight:800;padding:8px 10px;border-bottom:2px solid var(--line)}
@@ -84,6 +105,8 @@ td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 td code{display:inline-block;margin:2px 4px 2px 0;font-size:14px}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bar{height:9px;border-radius:5px;background:var(--red);min-width:6px}
+dl.gloss dt{font-weight:700;margin-top:12px}
+dl.gloss dd{margin:2px 0 0;color:var(--soft)}
 .badge{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap}
 .b-anyone{background:var(--blue-bg);color:var(--blue)}
 .b-players{background:var(--pine-bg);color:var(--pine)}
@@ -91,7 +114,7 @@ td code{display:inline-block;margin:2px 4px 2px 0;font-size:14px}
 .b-team,.b-main{background:var(--gold-bg);color:var(--gold)}
 .b-main{box-shadow:inset 0 0 0 1.5px currentColor}
 .b-when{background:var(--panel);color:var(--soft);border:1px solid var(--line);font-weight:700}
-.grp>h3{font:700 22px/1.25 Inter,system-ui,sans-serif;margin:44px 0 4px}
+.grp>h3{font-size:22px;margin:44px 0 4px}
 .grp>p{color:var(--soft);margin:0 0 8px}
 .sub>h4{font-size:17px;font-weight:800;margin:30px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .cmd{border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0}
@@ -100,90 +123,154 @@ td code{display:inline-block;margin:2px 4px 2px 0;font-size:14px}
 .cmd h4 a{color:var(--soft);text-decoration:none;font-size:15px;opacity:0}
 .cmd:hover h4 a,.cmd h4 a:focus{opacity:1}
 .cmd>p{margin:0 0 4px}
+.cmd .lbl{display:block;font-size:13.5px;font-weight:800;color:var(--soft);margin:14px 0 4px}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.usage{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:5px 5px 5px 14px;margin:0 0 14px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px}
+.usage{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:5px 5px 5px 14px;margin:0 0 14px;font-family:var(--mono);font-size:14px}
 .usage span{flex:1;overflow-x:auto;white-space:nowrap;padding:5px 0}
 .usage i,.opt-name{font-style:normal;font-weight:700;color:var(--red)}
+.ex{font-family:var(--mono);font-size:14px;background:var(--panel);border:1px dashed var(--line);border-radius:9px;padding:8px 14px;overflow-x:auto;white-space:nowrap}
 .copy{flex:none;height:34px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
 .copy:hover{background:var(--rose-bg)}
-.copy:focus-visible,.side a:focus-visible,.search input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.cmd ul{margin:10px 0 0;padding-left:20px;font-size:16px}
-.cmd li{margin:3px 0}
-.side .sh{margin:8px 0 2px 22px;font-size:13px;font-weight:700;color:var(--soft)}
-.cmd .opts{margin:10px 0 0}
-.cmd .opts td:first-child{white-space:nowrap;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:14px}
+.copy:focus-visible,.side a:focus-visible,.search input:focus-visible,.cards a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cmd ul{margin:4px 0 0;padding-left:20px}
+.cmd .see a{font-family:var(--mono);font-size:14px;margin-right:12px}
+.cmd .opts{margin:4px 0 0}
+.cmd .opts td:first-child{white-space:nowrap;font-family:var(--mono);font-size:14px}
 .empty{display:none;padding:20px;border:1px dashed var(--line);border-radius:12px;color:var(--soft)}
+footer{max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 48px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 28px}
 .mobilenav{display:none}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}.mobilenav{display:flex;gap:6px;overflow-x:auto;padding:10px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:61px;z-index:9}.mobilenav a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}main{max-width:none}html{scroll-padding-top:130px}}
-@media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{border-left:1px solid var(--line);border-top:0;border-radius:0}.flow li:first-child{border-top:1px solid var(--line);border-radius:12px 12px 0 0}.flow li:last-child{border-radius:0 0 12px 12px}.flow li:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-9px;transform:rotate(135deg)}.top .search{max-width:none;margin-left:0}table{font-size:14px}th,td{padding:7px 6px}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}.mobilenav{display:flex;gap:6px;overflow-x:auto;padding:10px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:61px;z-index:9}.mobilenav a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}main{max-width:none}html{scroll-padding-top:130px}.search kbd{display:none}}
+@media(max-width:640px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{border-left:1px solid var(--line);border-top:0;border-radius:0}.flow li:first-child{border-top:1px solid var(--line);border-radius:12px 12px 0 0}.flow li:last-child{border-radius:0 0 12px 12px}.flow li:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-9px;transform:rotate(135deg)}.cards{grid-template-columns:minmax(0,1fr)}.top .search{max-width:none;margin-left:0}table{font-size:14px}th,td{padding:7px 6px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="in">
-  <a class="brand" href="#intro"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="12" width="24" height="17" rx="2" fill="#fff"/><rect x="2.5" y="8" width="27" height="6" rx="2" fill="#ffd2da"/><rect x="14" y="8" width="4" height="21" fill="#f2c14e"/><path d="M16 8c-3-6-9-5-7-1 1 2 5 1 7 1zm0 0c3-6 9-5 7-1-1 2-5 1-7 1z" fill="#f2c14e"/></svg>Secret Santa bot <span>Docs</span></a>
-  <label class="search" for="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search commands" autocomplete="off" aria-label="Search commands"></label>
+  <a class="brand" href="#overview"><img src="favicon.png" alt="">Secret Santa bot <span>Docs</span></a>
+  <label class="search" for="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search commands" autocomplete="off" aria-label="Search commands"><kbd>/</kbd></label>
 </div></header>
-<nav class="mobilenav" aria-label="Sections"><a href="#intro">Intro</a><a href="#players">Players</a><a href="#organizers">Organizers</a><a href="#stages">Stages</a><a href="#perms">Permissions</a><a href="#points">Points</a><a href="#ref">Commands</a><a href="#help">Help</a></nav>
+<nav class="mobilenav" aria-label="Sections"><a href="#overview">Overview</a><a href="#tut-player">Tutorials</a><a href="#howto">How-to</a><a href="#stages">Concepts</a><a href="#ref">Commands</a><a href="#limits">Limits</a><a href="#faq">FAQ</a></nav>
 
 <div class="layout">
 <aside class="side" aria-label="Documentation">
-  <h4>Getting started</h4>
-  <a href="#intro">Introduction</a>
-  <a href="#players">Quick start for players</a>
-  <a href="#organizers">Running an event</a>
+  <h4>Get started</h4>
+  <a href="#overview">Overview</a>
+  <a href="#before">Before you start</a>
+  <h4>Tutorials</h4>
+  <a href="#tut-player">Take part as a player</a>
+  <a href="#tut-host">Run your first event</a>
+  <h4>How-to guides</h4>
+  <a href="#h-coorg">Add a co-organizer</a>
+  <a href="#h-exclude">Keep two people apart</a>
+  <a href="#h-progress">Check everyone's progress</a>
+  <a href="#h-unlock">Let someone fix their wishlist</a>
+  <a href="#h-reject">Send a gift back</a>
+  <a href="#h-deliver">Deliver the gifts</a>
+  <a href="#h-redo">Redo the draw</a>
+  <a href="#h-message">Message your giftee or Santa</a>
   <h4>Concepts</h4>
   <a href="#stages">Event stages</a>
-  <a href="#perms">Who can use what</a>
+  <a href="#perms">Roles and permissions</a>
   <a href="#points">Wishlists and points</a>
-  <a href="#review">Gift review and delivery</a>
-  <h4>Command reference</h4>
-  <a href="#ref-general">General</a>
-  <div id="side-general"></div>
-  <a href="#ref-player">Player commands</a>
-  <div id="side-player"></div>
-  <a href="#ref-host">Organizer commands</a>
-  <div id="side-host"></div>
+  <a href="#review">Gift review</a>
+  <h4>Reference</h4>
+  <a href="#ref">Commands</a>
+  <details><summary>All commands</summary>
+    <div class="sh">General</div><div id="side-general"></div>
+    <div class="sh">Player</div><div id="side-player"></div>
+    <div id="side-host"></div>
+  </details>
+  <a href="#limits">Limits</a>
+  <a href="#glossary">Glossary</a>
   <h4>Help</h4>
-  <a href="#help">Troubleshooting</a>
+  <a href="#faq">FAQ and troubleshooting</a>
 </aside>
 
-<main>
-<section id="intro">
+<main id="main">
+<section id="overview">
   <h1>Secret Santa bot</h1>
   <p class="lede">A Discord bot that runs a whole Secret Santa: sign-ups, a random draw, wishlists, point-limited gifts, a review by the organizers, and delivery by DM.</p>
-  <p>Every command is a slash command. Players use <code>/santa</code>, and organizers use <code>/santa host</code>. The event moves through four stages, and each one is opened by an organizer:</p>
+  <p>Every command is a slash command. Players use <code>/santa</code> and organizers use <code>/santa host</code>. An event moves through four stages, and an organizer opens each one:</p>
   <ol class="flow">
     <li><b>Sign-ups</b><small>People join. Organizers set exclusions.</small><small>Opened by <code>host create</code></small></li>
     <li><b>Draw</b><small>Get your giftee, write a wishlist, pick a gift.</small><small>Opened by <code>host start-draw</code></small></li>
     <li><b>Review</b><small>Gifts are locked and checked.</small><small>Opened by <code>host close-gifts</code></small></li>
     <li><b>Delivery</b><small>Every giftee gets their gift by DM.</small><small>Opened by <code>host final</code></small></li>
   </ol>
+  <div class="cards">
+    <a href="#tut-player"><b>I'm taking part</b><span>Join, draw, write your wishlist and pick a gift.</span></a>
+    <a href="#tut-host"><b>I'm organizing</b><span>Set up an event and see it through to delivery.</span></a>
+    <a href="#howto"><b>I need to do one thing</b><span>Short guides for common organizer jobs.</span></a>
+    <a href="#ref"><b>I'm looking up a command</b><span>Syntax, options and examples for all 31 commands.</span></a>
+  </div>
 </section>
 
-<section id="players">
-  <h2>Quick start for players</h2>
-  <ol class="steps">
-    <li><b>Sign up</b> with <code>/santa join</code> while sign-ups are open.</li>
-    <li><b>Draw your giftee</b> with <code>/santa draw</code> once the organizers open the draw. The bot DMs you who you're buying for.</li>
-    <li><b>Write your wishlist</b> with <code>/santa wishlist</code>. Fill every slot, add a note if you like, then press Submit. It goes straight to your Santa and is then locked.</li>
-    <li><b>Pick your gift</b> with <code>/santa gift</code> once your giftee's wishlist is in. Spend up to 15 points and write them a note. Nothing is sent yet.</li>
-    <li><b>Wait for delivery.</b> When the organizers finish checking, everyone gets their gift and note by DM at the same time.</li>
-  </ol>
-  <div class="note"><p>Need to ask your giftee something? <code>/santa message-giftee</code> sends them an anonymous DM, and they can answer with <code>/santa message-santa</code>.</p></div>
+<section id="before">
+  <h2>Before you start</h2>
+  <ul>
+    <li><b>Allow DMs from the server.</b> The bot sends your giftee, wishlists and gifts by direct message. In Discord, open the server menu, choose <b>Privacy Settings</b>, and turn on <b>Direct Messages</b>.</li>
+    <li><b>Using slash commands.</b> Type <kbd>/</kbd> in any channel and pick the command from the list. If it has options, Discord shows a box for each one.</li>
+    <li><b>Organizers need at least 3 players</b> before the draw can start.</li>
+  </ul>
 </section>
 
-<section id="organizers">
-  <h2>Running an event</h2>
+<section id="tut-player">
+  <h2>Tutorial: take part as a player</h2>
+  <p class="intro">From signing up to receiving your gift. Each step tells you what to expect.</p>
   <ol class="steps">
-    <li><b>Create the event</b> with <code>/santa host create</code>. You become the main organizer. Appoint helpers with <code>/santa host add-organizer</code>.</li>
-    <li><b>Review sign-ups.</b> Check who's in with <code>/santa status</code>, remove people with <code>/santa host kick</code>, and stop pairs such as couples from drawing each other with <code>/santa host exclude</code>. See them all with <code>/santa host exclusions</code>.</li>
-    <li><b>Open the draw</b> with <code>/santa host start-draw</code>. Sign-ups close, every pairing is fixed, and wishlists open. You need at least 3 players.</li>
-    <li><b>Track progress</b> with <code>/santa host overview</code>, which DMs you one page per player.</li>
-    <li><b>Close and check gifts.</b> Run <code>/santa host close-gifts</code>, read everything with <code>/santa host gifts</code>, and send back any gift that needs fixing with <code>/santa host reject-gift</code>.</li>
-    <li><b>Deliver</b> with <code>/santa host final</code> when you're ready to add the rewards. The bot DMs you the full gift list.</li>
+    <li><b>Sign up</b> with <code>/santa join</code> while sign-ups are open.<span class="res">The bot posts that you joined and how many people are in.</span></li>
+    <li><b>Draw your giftee</b> with <code>/santa draw</code> once the organizers open the draw.<span class="res">You get a DM saying who you're buying for. If their wishlist is ready, it's in the same DM.</span></li>
+    <li><b>Write your wishlist</b> with <code>/santa wishlist</code>. Tap each category button and fill in all 22 slots. Add a note if you like, set 10k Flakes to Yes or No, then press <b>Submit wishlist</b>.<span class="res">Your wishlist is sent to your Santa and locked.</span></li>
+    <li><b>Wait for your giftee's wishlist.</b><span class="res">The bot DMs it to you as soon as they submit it.</span></li>
+    <li><b>Pick your gift</b> with <code>/santa gift</code>. Choose items from the dropdown, use <b>Change how many</b> for more than one of something, write a note, then press <b>Submit gift</b>.<span class="res">Your gift is saved for the organizers to check. Your giftee doesn't see it yet. You can change it until gifts close.</span></li>
+    <li><b>Get your gift.</b><span class="res">When the organizers deliver, you get a DM with your gift and your Santa's note.</span></li>
   </ol>
-  <div class="note red"><p>Only run <code>final</code> when you can add the rewards straight away. It sends every gift at once and can't be undone.</p></div>
+</section>
+
+<section id="tut-host">
+  <h2>Tutorial: run your first event</h2>
+  <p class="intro">The whole event from the organizer's side, in order.</p>
+  <ol class="steps">
+    <li><b>Create the event</b> with <code>/santa host create</code>. Add the exchange date if you have one.<span class="res">You become the main organizer and are signed up automatically.</span></li>
+    <li><b>Get help (optional)</b> with <code>/santa host add-organizer</code> for each co-organizer.</li>
+    <li><b>Collect sign-ups.</b> Ask people to run <code>/santa join</code>, and check who's in with <code>/santa status</code>.</li>
+    <li><b>Tidy the list.</b> Remove people with <code>/santa host kick</code>, and use <code>/santa host exclude</code> for pairs who shouldn't draw each other. Check them with <code>/santa host exclusions</code>.</li>
+    <li><b>Open the draw</b> with <code>/santa host start-draw</code>.<span class="res">Sign-ups close, every pairing is fixed, wishlists open, and the bot posts step-by-step instructions for players.</span></li>
+    <li><b>Follow progress</b> with <code>/santa host overview</code> and nudge anyone who's behind.</li>
+    <li><b>Close and check gifts.</b> Run <code>/santa host close-gifts</code>, read everything with <code>/santa host gifts</code>, and send back anything that needs fixing with <code>/santa host reject-gift</code>.</li>
+    <li><b>Deliver</b> with <code>/santa host final</code>.<span class="res">Every giftee gets their gift by DM, and you get the full list for adding the rewards.</span></li>
+    <li><b>Wrap up (optional).</b> Show everyone who had who with <code>/santa host reveal</code>, then delete the event with <code>/santa host end</code>.</li>
+  </ol>
+  <div class="call warn"><b>Warning</b><p>Only run <code>final</code> when you can add the rewards straight away. It sends every gift at once and can't be undone.</p></div>
+</section>
+
+<section id="howto">
+  <h2>How-to guides</h2>
+  <p class="intro">Short recipes for specific jobs. They assume you've read the tutorials.</p>
+  <div class="howto" id="h-coorg"><h3>Add a co-organizer</h3>
+    <p>Only the main organizer can do this.</p>
+    <ol class="steps"><li>Run <code>/santa host add-organizer</code> and pick the person.</li><li>To undo it, run <code>/santa host remove-organizer</code>.</li></ol>
+    <p>Co-organizers get every organizer power except adding and removing organizers.</p></div>
+  <div class="howto" id="h-exclude"><h3>Keep two people apart</h3>
+    <p>For couples or housemates who shouldn't draw each other. This only works during sign-ups.</p>
+    <ol class="steps"><li>Run <code>/santa host exclude</code> with both people. It works in both directions.</li><li>Check the list with <code>/santa host exclusions</code>. Only you see the reply.</li></ol>
+    <div class="call tip"><b>Tip</b><p>If there are so many exclusions that no draw is possible, <code>start-draw</code> tells you. Remove a few with <code>/santa host unexclude</code>.</p></div></div>
+  <div class="howto" id="h-progress"><h3>Check everyone's progress</h3>
+    <ul><li><code>/santa status</code> shows public totals: how many have drawn, submitted wishlists and submitted gifts.</li><li><code>/santa host overview</code> DMs you one page per player, with their pairing and progress. Use the buttons to flip through.</li><li><code>/santa host wishlist-of</code> DMs you one player's wishlist, using their Discord ID.</li></ul></div>
+  <div class="howto" id="h-unlock"><h3>Let someone fix their wishlist</h3>
+    <p>Submitted wishlists are locked. This works while the draw is open.</p>
+    <ol class="steps"><li>Run <code>/santa host unlock-wishlist</code> and pick the player.<span class="res">They get a DM saying they can edit it.</span></li><li>They edit it with <code>/santa wishlist</code> and submit again.<span class="res">Their Santa gets the new version.</span></li></ol></div>
+  <div class="howto" id="h-reject"><h3>Send a gift back</h3>
+    <ol class="steps"><li>Find the problem with <code>/santa host gifts</code>.</li><li>Run <code>/santa host reject-gift</code>. Pick the Santa, not the giftee, and give a reason.<span class="res">The Santa gets your reason by DM.</span></li><li>They fix it with <code>/santa gift</code> and submit again. This works even after gifts close.</li></ol></div>
+  <div class="howto" id="h-deliver"><h3>Deliver the gifts</h3>
+    <ol class="steps"><li>Run <code>/santa host close-gifts</code> if you haven't already.</li><li>Check that every gift is in with <code>/santa host gifts</code>.</li><li>Run <code>/santa host final</code> and press <b>Yes, do it</b>.</li></ol>
+    <p>If someone never submitted, <code>final</code> refuses to run. Turn on <code>skip_missing</code> to deliver anyway; their giftee gets nothing, so plan something for them.</p></div>
+  <div class="howto" id="h-redo"><h3>Redo the draw</h3>
+    <p>Use this if someone has to drop out or join after the draw.</p>
+    <ol class="steps"><li>Run <code>/santa host reopen</code> and confirm.<span class="res">All pairings and gifts are wiped. Wishlists are kept.</span></li><li>Make your changes, then run <code>/santa host start-draw</code> again. Everyone draws again.</li></ol></div>
+  <div class="howto" id="h-message"><h3>Message your giftee or Santa</h3>
+    <ul><li><code>/santa message-giftee</code> sends your giftee a DM without your name on it.</li><li><code>/santa message-santa</code> sends a DM to whoever is buying for you. They see your name, since they already know it.</li></ul></div>
 </section>
 
 <section id="stages">
@@ -202,7 +289,8 @@ td code{display:inline-block;margin:2px 4px 2px 0;font-size:14px}
 </section>
 
 <section id="perms">
-  <h2>Who can use what</h2>
+  <h2>Roles and permissions</h2>
+  <p>Each command in the reference has a badge saying who can use it.</p>
   <div class="tbl"><table>
     <thead><tr><th>Badge</th><th>Means</th></tr></thead>
     <tbody>
@@ -222,94 +310,134 @@ td code{display:inline-block;margin:2px 4px 2px 0;font-size:14px}
     <thead><tr><th>Item</th><th class="num">Slots</th><th class="num">Points each</th><th style="width:40%">Cost</th></tr></thead>
     <tbody id="ptab"></tbody>
   </table></div>
-  <h3>Example 15-point gift</h3>
+  <h3 id="example-gift">Example 15-point gift</h3>
   <div class="tbl"><table style="max-width:420px">
     <tbody id="ex"></tbody>
   </table></div>
+  <p>10k Flakes only shows up in your Santa's list if you said Yes.</p>
 </section>
 
 <section id="review">
-  <h2>Gift review and delivery</h2>
-  <p>Gifts are never sent the moment a Santa submits them. The organizers check them first, so mistakes and inappropriate notes can be fixed.</p>
+  <h2>Gift review</h2>
+  <p>Gifts are never sent the moment a Santa submits them. The organizers check them first, so mistakes and inappropriate notes can be fixed before anyone sees them.</p>
   <ul>
     <li>A Santa can change a submitted gift until gifts close. Changing it un-submits it until they press Submit again.</li>
     <li>A gift that's sent back with <code>reject-gift</code> can still be fixed and resubmitted after gifts close.</li>
-    <li><code>final</code> refuses to run while any gift is missing. Turn on <code>skip_missing</code> to deliver anyway; those giftees get nothing.</li>
+    <li><code>final</code> refuses to run while any gift is missing, unless <code>skip_missing</code> is on.</li>
   </ul>
 </section>
 
 <section id="ref">
   <h2>Command reference</h2>
-  <p>Option names are shown in <span class="opt-name">red</span>. Discord asks for them in boxes after you pick the command. Options in [square brackets] can be left out.</p>
+  <p>Option names are shown in <span class="opt-name">red</span>. Discord asks for them in boxes after you pick the command. Options in [square brackets] can be left out. In examples, @Alex and @Sam stand for any member.</p>
   <div class="empty" id="empty">No commands match that search.</div>
   <div class="grp" id="ref-general"><h3>General</h3><p>Checks for the bot itself.</p><div id="c-general"></div></div>
   <div class="grp" id="ref-player"><h3>Player commands</h3><p>Everything a participant needs, from signing up to messaging their Santa.</p><div id="c-player"></div></div>
   <div class="grp" id="ref-host"><h3>Organizer commands</h3><p>Grouped in the order you'll usually need them.</p><div id="c-host"></div></div>
 </section>
 
-<section id="help">
-  <h2>Troubleshooting</h2>
-  <h3>A command doesn't show up in Discord</h3>
-  <p>Press Ctrl+R to reload Discord. If it's still missing, someone with Manage Server can run <code>/refresh</code>. Brand-new commands need the bot to be restarted.</p>
-  <h3>I didn't get a DM from the bot</h3>
-  <p>Allow direct messages from server members in Discord's privacy settings. You can always run <code>/santa draw</code> again to resend your giftee.</p>
-  <h3>I made a mistake in my wishlist</h3>
-  <p>Submitted wishlists are locked so your Santa doesn't shop from a list that keeps changing. Ask an organizer to run <code>/santa host unlock-wishlist</code>, then edit and submit again.</p>
-  <h3>I can't pick a gift yet</h3>
+<section id="limits">
+  <h2>Limits</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>What</th><th class="num">Limit</th></tr></thead>
+    <tbody>
+      <tr><td>Players needed to start the draw</td><td class="num">3 or more</td></tr>
+      <tr><td>Points per gift</td><td class="num">15</td></tr>
+      <tr><td>Copies of one item in a gift</td><td class="num">99</td></tr>
+      <tr><td>Wishlist item name</td><td class="num">100 characters</td></tr>
+      <tr><td>Wishlist note</td><td class="num">300 characters</td></tr>
+      <tr><td>Gift note</td><td class="num">1,000 characters</td></tr>
+      <tr><td>Anonymous message</td><td class="num">1,500 characters</td></tr>
+      <tr><td>Reason for sending a gift back</td><td class="num">300 characters</td></tr>
+      <tr><td>Events per server</td><td class="num">1 at a time</td></tr>
+    </tbody>
+  </table></div>
+  <p>There's no limit on players, but past about 150 the player list in <code>/santa status</code> gets too long to show.</p>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl class="gloss">
+    <dt>Santa</dt><dd>The person buying for someone. Each player is one person's Santa.</dd>
+    <dt>Giftee</dt><dd>The person a Santa buys for.</dd>
+    <dt>Draw</dt><dd>The random pairing of every Santa with a giftee. It happens all at once when an organizer runs <code>start-draw</code>; <code>/santa draw</code> just tells you your result.</dd>
+    <dt>Exclusion</dt><dd>A pair of people who won't be drawn for each other, in either direction.</dd>
+    <dt>Slot</dt><dd>One line of a wishlist, such as "1s set #2".</dd>
+    <dt>Points</dt><dd>What each wishlist item costs a Santa. A gift can total up to 15.</dd>
+    <dt>Organizer team</dt><dd>The main organizer and their co-organizers.</dd>
+    <dt>Stage</dt><dd>Where the event is: sign-ups, draw, review or delivery.</dd>
+  </dl>
+</section>
+
+<section id="faq">
+  <h2>FAQ and troubleshooting</h2>
+  <h3 id="faq-missing">A command doesn't show up in Discord</h3>
+  <p>Press <kbd>Ctrl</kbd>+<kbd>R</kbd> to reload Discord. If it's still missing, someone with Manage Server can run <code>/refresh</code>. Brand-new commands need the bot to be restarted.</p>
+  <h3 id="faq-dm">I didn't get a DM from the bot</h3>
+  <p>Allow direct messages from server members (see <a href="#before">Before you start</a>), then run <code>/santa draw</code> again to resend your giftee.</p>
+  <h3 id="faq-wishlist">I made a mistake in my wishlist</h3>
+  <p>Submitted wishlists are locked so your Santa doesn't shop from a list that keeps changing. Ask an organizer to <a href="#h-unlock">unlock it</a>.</p>
+  <h3 id="faq-gift">I can't pick a gift yet</h3>
   <p>Your giftee hasn't submitted their wishlist. The bot DMs you as soon as they do.</p>
+  <h3 id="faq-change">Can I change my gift after submitting it?</h3>
+  <p>Yes, with <code>/santa gift</code>, until the organizers close gifts. Press Submit again afterwards.</p>
+  <h3 id="faq-who">Can I find out who my Santa is?</h3>
+  <p>Not from the bot, unless the organizers run <code>/santa host reveal</code> at the end.</p>
 </section>
 </main>
 </div>
+<footer><span>Secret Santa bot documentation</span><span>Last updated 11 December 2026</span><a href="https://github.com/rennyunaaaaaa/secretsanta-docs">View this page's source on GitHub</a></footer>
 
 <script>
 {
 const WHO={anyone:"Anyone",players:"Players",org:"Organizers",team:"Organizer team",main:"Main organizer",manage:"Manage Server"};
 const BADGE={anyone:"b-anyone",players:"b-players",org:"b-org",team:"b-team",main:"b-main",manage:"b-org"};
-// [group, name, who, when, summary, options [[name, optional?, description]], notes]
+// [group, name, who, when, summary, options [[name, optional?, description]], notes, example, see also]
 const C=[
-["general","/ping","anyone","Any time","Checks the bot is online. The hidden reply shows its latency.",[],[]],
-["general","/refresh","manage","Any time","Re-syncs the slash command list with Discord.",[],["It can't add commands that need a bot restart.","Press Ctrl+R in Discord afterwards if nothing changes."]],
-["player","/santa join","anyone","Sign-ups","Signs you up for the Secret Santa.",[],[]],
-["player","/santa leave","players","Sign-ups","Drops you out of the Secret Santa.",[],["After the draw starts, talk to an organizer instead."]],
-["player","/santa draw","players","Draw, review","Reveals your giftee by DM.",[],["If their wishlist is already submitted, it's in the same DM.","Run it again any time to resend the DM."]],
-["player","/santa wishlist","players","Draw","Opens your wishlist panel: one button per category, a note, a 10k Flakes Yes/No button, and Submit.",[],["All 22 typed slots must be filled to submit.","Submitting locks it and sends it to your Santa."]],
-["player","/santa my-wishlist","players","Draw onwards","DMs you a copy of your own wishlist, with whether it's been submitted.",[],["Works on drafts too."]],
-["player","/santa gift","players","Draw (or review, if sent back)","Opens your gift panel: pick items from your giftee's wishlist, set how many of each, and write them a note.",[],["The total must be 15 points or less.","Needs your giftee's wishlist to be submitted.","Nothing is sent to your giftee until the organizers deliver."]],
-["player","/santa message-giftee","players","After you draw","Sends an anonymous DM to the person you're buying for.",[["message",false,"What you want to say"]],[]],
-["player","/santa message-santa","players","After your Santa draws","Sends a DM to whoever is buying for you. They see your name, but you don't see theirs.",[["message",false,"What you want to say"]],[]],
-["player","/santa status","anyone","Any time","Shows the stage, the organizers, progress counts and who's in.",[],[]],
-["host","/santa host create","anyone","No event yet","Starts a Secret Santa in this server and makes you the main organizer.",[["exchange",true,"When gifts get delivered, e.g. 24 Dec"]],[]],
-["host","/santa host edit","org","Any time","Changes the exchange date or details.",[["exchange",false,"The new date or details"]],[]],
-["host","/santa host add-organizer","main","Any time","Makes someone a co-organizer.",[["member",false,"The person to appoint"]],["Co-organizers get every organizer power except managing organizers."]],
-["host","/santa host remove-organizer","main","Any time","Removes a co-organizer.",[["member",false,"The co-organizer to remove"]],[]],
-["host","/santa host kick","org","Sign-ups","Removes a player from the Secret Santa.",[["member",false,"The player to remove"]],[]],
-["host","/santa host exclude","org","Sign-ups","Stops two people from drawing each other, in either direction.",[["person1",false,"First person"],["person2",false,"Second person"]],["If exclusions make a draw impossible, start-draw says so."]],
-["host","/santa host unexclude","org","Sign-ups","Removes an exclusion.",[["person1",false,"First person"],["person2",false,"Second person"]],[]],
-["host","/santa host exclusions","team","Any time","Shows every excluded pair in a hidden message only you can see.",[],[]],
-["host","/santa host start-draw","org","Sign-ups","Closes sign-ups, fixes every pairing at random, and opens wishlists.",[],["Needs at least 3 players.","Nobody draws themselves, and exclusions are respected."]],
-["host","/santa host reopen","org","Draw, review","Undoes the draw and reopens sign-ups.",[],["Wipes all gifts. Wishlists are kept.","Asks you to confirm first."]],
-["host","/santa host overview","team","Any time","DMs you one page per player: who they're buying for, who their Santa is, whether they've drawn, wishlist and gift progress, and their gift if they've picked one.",[],["Flip pages with ◀ Previous and Next ▶, jump with the dropdown, and press 🔄 Refresh for the latest.","The buttons keep working after a bot restart."]],
-["host","/santa host wishlist-of","team","Any time","DMs you a player's wishlist.",[["user_id",false,"Their Discord ID, or paste an @mention"]],["To copy an ID, turn on Developer Mode in Discord's Advanced settings, then right-click the user and choose Copy User ID."]],
-["host","/santa host unlock-wishlist","org","Draw","Lets a player edit their submitted wishlist again.",[["member",false,"The player"]],["Their Santa gets the updated wishlist when they resubmit."]],
-["host","/santa host gifts","team","Draw onwards","DMs you every gift and note so you can check them, with who's still missing.",[],[]],
-["host","/santa host reject-gift","org","Draw, review","Sends a gift back to its Santa with a reason, which is DMed to them.",[["santa",false,"The Santa who made the gift"],["reason",false,"What they need to fix"]],["They can fix it even after gifts close."]],
-["host","/santa host close-gifts","org","Draw","Stops gift submissions so you can review them.",[],[]],
-["host","/santa host open-gifts","org","Review","Reopens gift and wishlist submissions.",[],[]],
-["host","/santa host final","team","Review","After a confirm button, DMs every giftee their gift and note, and DMs you the full list for adding rewards.",[["skip_missing",true,"Deliver even if some gifts are missing; those giftees get nothing"]],["Needs gifts closed and every gift in, unless skip_missing is on.","Can't be undone."]],
-["host","/santa host reveal","org","After the draw","Posts everyone's Secret Santa in the channel.",[],["Asks you to confirm first."]],
-["host","/santa host end","org","Any time","Deletes this Secret Santa and all its data.",[],["Asks you to confirm first. This can't be undone."]]
+["general","/ping","anyone","Any time","Checks the bot is online. The hidden reply shows its latency.",[],[],"/ping",[]],
+["general","/refresh","manage","Any time","Re-syncs the slash command list with Discord.",[],["It can't add commands that need a bot restart.","Press Ctrl+R in Discord afterwards if nothing changes."],"/refresh",[]],
+["player","/santa join","anyone","Sign-ups","Signs you up for the Secret Santa.",[],[],"/santa join",["leave","status"]],
+["player","/santa leave","players","Sign-ups","Drops you out of the Secret Santa.",[],["After the draw starts, talk to an organizer instead."],"/santa leave",["join"]],
+["player","/santa draw","players","Draw, review","Reveals your giftee by DM.",[],["If their wishlist is already submitted, it's in the same DM.","Run it again any time to resend the DM."],"/santa draw",["wishlist","message-giftee"]],
+["player","/santa wishlist","players","Draw","Opens your wishlist panel: one button per category, a note, a 10k Flakes Yes/No button, and Submit.",[],["All 22 typed slots must be filled to submit.","Submitting locks it and sends it to your Santa."],"/santa wishlist",["my-wishlist","unlock-wishlist"]],
+["player","/santa my-wishlist","players","Draw onwards","DMs you a copy of your own wishlist, with whether it's been submitted.",[],["Works on drafts too."],"/santa my-wishlist",["wishlist"]],
+["player","/santa gift","players","Draw (or review, if sent back)","Opens your gift panel: pick items from your giftee's wishlist, set how many of each, and write them a note.",[],["The total must be 15 points or less.","Needs your giftee's wishlist to be submitted.","Nothing is sent to your giftee until the organizers deliver."],"/santa gift",["reject-gift","final"]],
+["player","/santa message-giftee","players","After you draw","Sends an anonymous DM to the person you're buying for.",[["message",false,"What you want to say"]],[],"/santa message-giftee message:Do you prefer albums or sets?",["message-santa"]],
+["player","/santa message-santa","players","After your Santa draws","Sends a DM to whoever is buying for you. They see your name, but you don't see theirs.",[["message",false,"What you want to say"]],[],"/santa message-santa message:Albums please!",["message-giftee"]],
+["player","/santa status","anyone","Any time","Shows the stage, the organizers, progress counts and who's in.",[],[],"/santa status",["overview"]],
+["host","/santa host create","anyone","No event yet","Starts a Secret Santa in this server and makes you the main organizer.",[["exchange",true,"When gifts get delivered, e.g. 24 Dec"]],["You're signed up as a player automatically."],"/santa host create exchange:24 Dec",["edit","add-organizer"]],
+["host","/santa host edit","org","Any time","Changes the exchange date or details.",[["exchange",false,"The new date or details"]],[],"/santa host edit exchange:Christmas Eve, 8pm",["create"]],
+["host","/santa host add-organizer","main","Any time","Makes someone a co-organizer.",[["member",false,"The person to appoint"]],["Co-organizers get every organizer power except managing organizers."],"/santa host add-organizer member:@Sam",["remove-organizer"]],
+["host","/santa host remove-organizer","main","Any time","Removes a co-organizer.",[["member",false,"The co-organizer to remove"]],[],"/santa host remove-organizer member:@Sam",["add-organizer"]],
+["host","/santa host kick","org","Sign-ups","Removes a player from the Secret Santa.",[["member",false,"The player to remove"]],["After the draw, use reopen first."],"/santa host kick member:@Sam",["reopen"]],
+["host","/santa host exclude","org","Sign-ups","Stops two people from drawing each other, in either direction.",[["person1",false,"First person"],["person2",false,"Second person"]],["If exclusions make a draw impossible, start-draw says so."],"/santa host exclude person1:@Alex person2:@Sam",["unexclude","exclusions"]],
+["host","/santa host unexclude","org","Sign-ups","Removes an exclusion.",[["person1",false,"First person"],["person2",false,"Second person"]],[],"/santa host unexclude person1:@Alex person2:@Sam",["exclude"]],
+["host","/santa host exclusions","team","Any time","Shows every excluded pair in a hidden message only you can see.",[],[],"/santa host exclusions",["exclude"]],
+["host","/santa host start-draw","org","Sign-ups","Closes sign-ups, fixes every pairing at random, and opens wishlists.",[],["Needs at least 3 players.","Nobody draws themselves, and exclusions are respected.","Posts step-by-step instructions for players in the channel."],"/santa host start-draw",["reopen","exclude"]],
+["host","/santa host reopen","org","Draw, review","Undoes the draw and reopens sign-ups.",[],["Wipes all gifts. Wishlists are kept.","Asks you to confirm first."],"/santa host reopen",["start-draw"]],
+["host","/santa host overview","team","Any time","DMs you one page per player: who they're buying for, who their Santa is, whether they've drawn, wishlist and gift progress, and their gift if they've picked one.",[],["Flip pages with ◀ Previous and Next ▶, jump with the dropdown, and press 🔄 Refresh for the latest.","The buttons keep working after a bot restart."],"/santa host overview",["status","wishlist-of"]],
+["host","/santa host wishlist-of","team","Any time","DMs you a player's wishlist.",[["user_id",false,"Their Discord ID, or paste an @mention"]],["To copy an ID, turn on Developer Mode in Discord's Advanced settings, then right-click the user and choose Copy User ID."],"/santa host wishlist-of user_id:123456789012345678",["overview"]],
+["host","/santa host unlock-wishlist","org","Draw","Lets a player edit their submitted wishlist again.",[["member",false,"The player"]],["Their Santa gets the updated wishlist when they resubmit."],"/santa host unlock-wishlist member:@Alex",["wishlist"]],
+["host","/santa host close-gifts","org","Draw","Stops gift submissions so you can review them.",[],[],"/santa host close-gifts",["open-gifts","gifts"]],
+["host","/santa host gifts","team","Draw onwards","DMs you every gift and note so you can check them, with who's still missing.",[],[],"/santa host gifts",["reject-gift","final"]],
+["host","/santa host reject-gift","org","Draw, review","Sends a gift back to its Santa with a reason, which is DMed to them.",[["santa",false,"The Santa who made the gift"],["reason",false,"What they need to fix"]],["They can fix it even after gifts close."],"/santa host reject-gift santa:@Alex reason:Please rewrite your note",["gifts"]],
+["host","/santa host open-gifts","org","Review","Reopens gift and wishlist submissions.",[],[],"/santa host open-gifts",["close-gifts"]],
+["host","/santa host final","team","Review","After a confirm button, DMs every giftee their gift and note, and DMs you the full list for adding rewards.",[["skip_missing",true,"Deliver even if some gifts are missing; those giftees get nothing"]],["Needs gifts closed and every gift in, unless skip_missing is on.","Can't be undone."],"/santa host final",["gifts","reveal"]],
+["host","/santa host reveal","org","After the draw","Posts everyone's Secret Santa in the channel.",[],["Asks you to confirm first."],"/santa host reveal",["end"]],
+["host","/santa host end","org","Any time","Deletes this Secret Santa and all its data.",[],["Asks you to confirm first. This can't be undone."],"/santa host end",["reveal"]]
 ];
+const SUBS=[["Setup and organizers",["create","edit","add-organizer","remove-organizer"]],["Sign-ups and exclusions",["kick","exclude","unexclude","exclusions"]],["The draw",["start-draw","reopen"]],["Tracking progress",["overview","wishlist-of","unlock-wishlist"]],["Gift review and delivery",["close-gifts","gifts","reject-gift","open-gifts","final"]],["Wrap-up",["reveal","end"]]];
 const POINTS=[["Album",1,10],["Special",1,10],["2/3s promo",2,6],["4s",3,4],["1s promo",3,3],["3s set",3,3],["2s set",3,2],["10k Flakes","Yes/No",2],["1s set",3,1],["Lottery set",3,1]];
 const EX=[["Album",10],["2× 10k Flakes",4],["Lottery set",1]];
+const short=n=>n.replace("/santa host ","").replace("/santa ","");
 const id=n=>"cmd-"+n.replace(/^\//,"").replace(/ /g,"-");
+const byShort=s=>C.find(c=>short(c[1])===s);
 const usage=c=>c[1]+c[5].map(([n,opt])=>" "+(opt?"[":"")+`<i>${n}</i>`+(opt?"]":"")).join("");
 const plain=c=>c[1]+c[5].filter(o=>!o[1]).map(([n])=>" "+n+":").join("");
-const SUBS=[["Setup and organizers",["create","edit","add-organizer","remove-organizer"]],["Sign-ups and exclusions",["kick","exclude","unexclude","exclusions"]],["The draw",["start-draw","reopen"]],["Tracking progress",["overview","wishlist-of","unlock-wishlist"]],["Gift review and delivery",["close-gifts","gifts","reject-gift","open-gifts","final"]],["Wrap-up",["reveal","end"]]];
-const short=n=>n.replace("/santa host ","").replace("/santa ","");
 const entry=(c,i)=>`<article class="cmd" id="${id(c[1])}" data-i="${i}"><h4><code>${c[1]}</code><a href="#${id(c[1])}" aria-label="Link to ${c[1]}">#</a></h4>
 <div class="badges"><span class="badge ${BADGE[c[2]]}">${WHO[c[2]]}</span><span class="badge b-when">${c[3]}</span></div>
 <div class="usage"><span>${usage(c)}</span><button class="copy" data-c="${plain(c)}">Copy</button></div>
-<p>${c[4]}</p>${c[5].length?`<div class="tbl opts"><table><thead><tr><th>Option</th><th>Description</th></tr></thead><tbody>${c[5].map(([n,opt,d])=>`<tr><td>${n}</td><td>${d}${opt?" <span class='badge b-when'>optional</span>":""}</td></tr>`).join("")}</tbody></table></div>`:""}${c[6].length?`<ul>${c[6].map(n=>`<li>${n}</li>`).join("")}</ul>`:""}</article>`;
+<p>${c[4]}</p>${c[5].length?`<span class="lbl">Options</span><div class="tbl opts"><table><tbody>${c[5].map(([n,opt,d])=>`<tr><td>${n}</td><td>${d}${opt?" <span class='badge b-when'>optional</span>":""}</td></tr>`).join("")}</tbody></table></div>`:""}<span class="lbl">Example</span><div class="ex">${c[7]}</div>${c[6].length?`<span class="lbl">Notes</span><ul>${c[6].map(n=>`<li>${n}</li>`).join("")}</ul>`:""}${c[8].length?`<span class="lbl">See also</span><div class="see">${c[8].map(s=>{const t=byShort(s);return t?`<a href="#${id(t[1])}">${t[1]}</a>`:""}).join("")}</div>`:""}</article>`;
 const link=c=>`<a class="cmdlink" href="#${id(c[1])}">${short(c[1])}</a>`;
 for(const g of ["general","player"]){
   document.getElementById("c-"+g).innerHTML=C.map((c,i)=>c[0]===g?entry(c,i):"").join("");
@@ -322,23 +450,35 @@ const max=Math.max(...POINTS.map(p=>p[2]));
 document.getElementById("ptab").innerHTML=POINTS.map(([n,s,p])=>`<tr><td>${n}</td><td class="num">${s}</td><td class="num">${p}</td><td><div class="bar" style="width:${p/max*100}%"></div></td></tr>`).join("");
 document.getElementById("ex").innerHTML=EX.map(([n,p])=>`<tr><td>${n}</td><td class="num">${p} pts</td></tr>`).join("")+`<tr><td><b>Total</b></td><td class="num"><b>${EX.reduce((a,b)=>a+b[1],0)} / 15 pts</b></td></tr>`;
 
+// heading links
+for(const h of document.querySelectorAll("main h2, main h3[id], .howto>h3")){
+  const target=h.id||h.closest("[id]").id;
+  h.insertAdjacentHTML("beforeend",`<a class="hl" href="#${target}" aria-label="Link to this section">#</a>`);
+}
+
+// search
 const q=document.getElementById("q");
 q.addEventListener("input",()=>{
   const t=q.value.trim().toLowerCase();let shown=0;
   for(const a of document.querySelectorAll(".cmd")){const c=C[+a.dataset.i];
-    const hit=!t||[c[1],c[4],WHO[c[2]],c[3],...c[6],...c[5].map(o=>o[0]+" "+o[2])].join(" ").toLowerCase().includes(t);
+    const hit=!t||[c[1],c[4],WHO[c[2]],c[3],c[7],...c[6],...c[5].map(o=>o[0]+" "+o[2])].join(" ").toLowerCase().includes(t);
     a.hidden=!hit;if(hit)shown++}
   for(const box of document.querySelectorAll(".grp, .sub")){box.hidden=![...box.querySelectorAll(".cmd")].some(a=>!a.hidden)}
   document.getElementById("empty").style.display=shown?"none":"block";
   if(t.length===1)document.getElementById("ref").scrollIntoView();
 });
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}
+  else if(e.key==="Escape"&&document.activeElement===q){q.value="";q.dispatchEvent(new Event("input"));q.blur()}
+});
 document.addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;
   try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400)}
   catch(err){b.textContent="Select the text to copy"}});
 
+// highlight the current section in the sidebar
 const links=[...document.querySelectorAll(".side a")];
-const spy=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const h="#"+e.target.id;links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===h))}}},{rootMargin:"-80px 0px -70% 0px"});
-document.querySelectorAll("main section[id], .cmd[id]").forEach(s=>spy.observe(s));
+const spy=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const h="#"+e.target.id;if(links.some(a=>a.getAttribute("href")===h))links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")===h))}}},{rootMargin:"-80px 0px -70% 0px"});
+document.querySelectorAll("main section[id], .howto[id], .cmd[id]").forEach(s=>spy.observe(s));
 }
 </script>
 </body>
