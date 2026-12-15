@@ -135,6 +135,8 @@ dl.gloss dd{margin:2px 0 0;color:var(--soft)}
 .cmd .see a{font-family:var(--mono);font-size:14px;margin-right:12px}
 .cmd .opts{margin:4px 0 0}
 .cmd .opts td:first-child{white-space:nowrap;font-family:var(--mono);font-size:14px}
+main.searching>section:not(#ref),main.searching #ref>p,main.searching #ref .grp>p{display:none}
+.count{display:none;color:var(--soft);margin:0 0 8px}main.searching .count{display:block}
 .empty{display:none;padding:20px;border:1px dashed var(--line);border-radius:12px;color:var(--soft)}
 footer{max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 48px;border-top:1px solid var(--line);color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 28px}
 .mobilenav{display:none}
@@ -329,7 +331,8 @@ footer{max-width:1240px;margin:0 auto;padding:24px max(3vw,16px) 48px;border-top
 <section id="ref">
   <h2>Command reference</h2>
   <p>Option names are shown in <span class="opt-name">red</span>. Discord asks for them in boxes after you pick the command. Options in [square brackets] can be left out. In examples, @Alex and @Sam stand for any member.</p>
-  <div class="empty" id="empty">No commands match that search.</div>
+  <div class="count" id="count" role="status" aria-live="polite"></div>
+  <div class="empty" id="empty">No commands match that search. Press Esc to clear it.</div>
   <div class="grp" id="ref-general"><h3>General</h3><p>Checks for the bot itself.</p><div id="c-general"></div></div>
   <div class="grp" id="ref-player"><h3>Player commands</h3><p>Everything a participant needs, from signing up to messaging their Santa.</p><div id="c-player"></div></div>
   <div class="grp" id="ref-host"><h3>Organizer commands</h3><p>Grouped in the order you'll usually need them.</p><div id="c-host"></div></div>
@@ -456,15 +459,27 @@ for(const h of document.querySelectorAll("main h2, main h3[id], .howto>h3")){
 }
 
 // search
-const q=document.getElementById("q");
+const q=document.getElementById("q"),main=document.getElementById("main"),ref=document.getElementById("ref");
+const norm=s=>s.toLowerCase().replace(/[-_/]+/g," ").replace(/\s+/g," ").trim();
+let wasSearching=false;
 q.addEventListener("input",()=>{
-  const t=q.value.trim().toLowerCase();let shown=0;
+  const t=norm(q.value);let shown=0;
   for(const a of document.querySelectorAll(".cmd")){const c=C[+a.dataset.i];
-    const hit=!t||[c[1],c[4],WHO[c[2]],c[3],c[7],...c[6],...c[5].map(o=>o[0]+" "+o[2])].join(" ").toLowerCase().includes(t);
+    const text=norm([c[1],c[4],WHO[c[2]],c[3],c[7],...c[6],...c[5].map(o=>o[0]+" "+o[2])].join(" "));
+    const hit=!t||t.split(" ").every(w=>text.includes(w));
     a.hidden=!hit;if(hit)shown++}
   for(const box of document.querySelectorAll(".grp, .sub")){box.hidden=![...box.querySelectorAll(".cmd")].some(a=>!a.hidden)}
+  main.classList.toggle("searching",!!t);
+  document.getElementById("count").textContent=t?`${shown} command${shown===1?"":"s"} match “${q.value.trim()}”. Press Enter to jump to the first, Esc to clear.`:"";
   document.getElementById("empty").style.display=shown?"none":"block";
-  if(t.length===1)document.getElementById("ref").scrollIntoView();
+  if(t&&!wasSearching)ref.scrollIntoView();
+  if(!t&&wasSearching)ref.scrollIntoView();
+  wasSearching=!!t;
+});
+q.addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return;e.preventDefault();
+  const first=[...document.querySelectorAll(".cmd")].find(a=>!a.hidden);
+  if(first){first.scrollIntoView();history.replaceState(null,"","#"+first.id)}
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}
